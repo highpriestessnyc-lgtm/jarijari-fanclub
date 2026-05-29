@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>砂利 — ファンクラブ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1410;--ink2:#3d2e22;--ink3:#6b5444;
+  --gold:#c4922a;--gold2:#e8c472;--gold3:#f5e6c0;--gold4:#fdf8ee;
+  --mist:#f7f3ec;--mist2:#ede7db;--mist3:#ddd4c4;
+  --deep:#0e0b08;--deep2:#1e1710;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:var(--mist);min-height:100vh}
+.serif{font-family:'Cormorant Garamond',serif}
+
+/* TABS */
+.tabs{display:flex;background:var(--deep);border-bottom:1px solid #3a2e20;position:sticky;top:0;z-index:100}
+.tab{flex:1;padding:14px 8px;font-size:11px;font-weight:400;letter-spacing:1.5px;text-align:center;cursor:pointer;color:#8a7055;text-transform:uppercase;transition:all .2s;border-right:1px solid #2a1f14}
+.tab:last-child{border-right:none}
+.tab.on{color:var(--gold2);background:#1a1208}
+
+/* PAGE */
+.pg{display:none}.pg.on{display:block}
+
+/* ═══ LANDING ═══ */
+.hero{background:var(--deep);position:relative;padding:64px 32px 52px;text-align:center;overflow:hidden}
+.hero-deco{position:absolute;top:0;left:0;right:0;bottom:0;opacity:.06;pointer-events:none}
+.hero-deco svg{width:100%;height:100%;object-fit:cover}
+.hero-eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:18px;font-weight:400}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,10vw,72px);font-weight:300;color:#f0e8d8;letter-spacing:6px;line-height:1;margin-bottom:6px}
+.hero-name em{font-style:italic;color:var(--gold2)}
+.hero-title{font-size:11px;letter-spacing:2.5px;color:#6b5a44;text-transform:uppercase;margin-bottom:32px;font-weight:300}
+.hero-line{width:48px;height:1px;background:var(--gold);margin:0 auto 28px;opacity:.6}
+.hero-catch{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,3vw,22px);font-style:italic;color:#c8b898;line-height:1.7;font-weight:300}
+
+.trust-row{display:flex;border-top:0.5px solid var(--mist3)}
+.trust-item{flex:1;text-align:center;padding:20px 8px;border-right:0.5px solid var(--mist3)}
+.trust-item:last-child{border-right:none}
+.trust-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--gold);display:block;line-height:1}
+.trust-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-top:4px;display:block}
+
+.plans-section{padding:40px 24px 32px;max-width:860px;margin:0 auto}
+.section-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;text-align:center;font-weight:400}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:32px}
+.plan-card{background:var(--mist);border:0.5px solid var(--mist3);padding:24px 18px;text-align:center;position:relative;transition:transform .2s}
+.plan-card:hover{transform:translateY(-2px)}
+.plan-card.featured{background:var(--deep);border:1px solid var(--gold)}
+.plan-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--deep);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 12px;white-space:nowrap;font-family:'Zen Kaku Gothic New',sans-serif}
+.plan-icon{font-size:20px;margin-bottom:10px;line-height:1}
+.plan-name{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;font-weight:400}
+.plan-card.featured .plan-name{color:var(--gold2)}
+.plan-price{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--ink);margin-bottom:2px}
+.plan-card.featured .plan-price{color:var(--gold2)}
+.plan-per{font-size:10px;color:var(--ink3);margin-bottom:16px}
+.plan-card.featured .plan-per{color:#6b5444}
+.plan-benefits{list-style:none;text-align:left;margin-bottom:20px}
+.plan-benefits li{font-size:11px;color:var(--ink3);padding:6px 0;border-bottom:0.5px solid var(--mist3);display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.plan-card.featured .plan-benefits li{color:#a08060;border-color:#2a1f14}
+.plan-benefits li::before{content:'◆';color:var(--gold);font-size:7px;margin-top:4px;flex-shrink:0}
+.plan-btn{display:block;width:100%;padding:11px 0;font-size:10px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--mist3);background:transparent;color:var(--ink3);cursor:pointer;font-family:'Zen Kaku Gothic New',sans-serif;transition:all .2s}
+.plan-btn:hover{background:var(--mist2)}
+.plan-card.featured .plan-btn{border-color:var(--gold);color:var(--gold2)}
+.plan-card.featured .plan-btn:hover{background:rgba(196,146,42,.12)}
+
+.about-strip{background:var(--deep2);padding:28px 32px;display:flex;gap:20px;align-items:center;max-width:100%}
+.about-avatar{width:64px;height:64px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--deep);flex-shrink:0}
+.about-text{font-size:13px;color:#8a7055;line-height:1.8}
+.about-text strong{color:var(--gold2);font-weight:400;display:block;margin-bottom:6px;font-size:14px}
+
+/* ═══ CALENDAR ═══ */
+.cal-wrap{padding:28px 20px;max-width:700px;margin:0 auto}
+.cal-header{text-align:center;margin-bottom:24px}
+.cal-month{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--ink);letter-spacing:2px}
+.cal-sub{font-size:10px;letter-spacing:2px;color:var(--ink3);text-transform:uppercase;margin-top:4px}
+.cal-legend{display:flex;gap:14px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink3)}
+.leg-dot{width:8px;height:8px;border-radius:50%}
+.ld-live{background:#c4922a}.ld-kai{background:#3d7c5e}.ld-post{background:#6b5ab7}.ld-free{background:#8a7055}
+.cal-grid-head{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:2px}
+.cal-dh{font-size:9px;text-align:center;color:var(--ink3);letter-spacing:1px;padding:6px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-cell{min-height:70px;background:var(--mist);border:0.5px solid var(--mist3);padding:6px;cursor:default;transition:background .15s}
+.cal-cell:hover{background:var(--mist2)}
+.cal-cell.other{opacity:.3}
+.cal-cell.today{border-color:var(--gold);border-width:1px}
+.cal-num{font-size:10px;color:var(--ink3);margin-bottom:4px;font-weight:400}
+.cal-cell.today .cal-num{color:var(--gold);font-weight:500}
+.cal-event{font-size:8px;padding:2px 4px;margin-bottom:2px;line-height:1.3;cursor:pointer}
+.ce-live{background:#4a3010;color:#e8c472}
+.ce-kai{background:#0d3022;color:#7ecfaa}
+.ce-post{background:#241e4a;color:#b5aaee}
+.ce-free{background:#2e261c;color:#b8a888}
+.cal-detail{background:var(--deep2);border:1px solid var(--gold);padding:16px 18px;margin-top:14px;font-size:12px;color:#a08060;line-height:1.8;min-height:52px}
+.cal-detail strong{color:var(--gold2);display:block;margin-bottom:4px;font-size:13px;font-weight:400}
+
+/* ═══ BOOKING ═══ */
+.book-wrap{padding:28px 20px;max-width:600px;margin:0 auto}
+.book-intro{background:var(--deep2);border:1px solid #2a1f14;padding:20px 22px;margin-bottom:24px;display:flex;gap:16px;align-items:flex-start}
+.book-intro-icon{font-size:28px;flex-shrink:0;margin-top:2px}
+.book-intro-text{font-size:12px;color:#8a7055;line-height:1.8}
+.book-intro-text strong{color:var(--gold2);font-weight:400;display:block;margin-bottom:4px;font-size:14px}
+.form-section{margin-bottom:20px}
+.form-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block;font-family:'Zen Kaku Gothic New',sans-serif}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.menu-item{border:1px solid var(--mist3);background:var(--mist);padding:16px;cursor:pointer;transition:all .15s;position:relative}
+.menu-item:hover{background:var(--mist2)}
+.menu-item.sel{border-color:var(--gold);background:var(--gold4)}
+.menu-item.sel::after{content:'✓';position:absolute;top:10px;right:12px;color:var(--gold);font-size:14px}
+.menu-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.menu-desc{font-size:10px;color:var(--ink3);margin-bottom:10px;line-height:1.5}
+.menu-price{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--gold)}
+.menu-dur{font-size:10px;color:var(--ink3);margin-left:4px}
+.member-sel{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.mem-opt{flex:1;min-width:80px;padding:9px;border:1px solid #2a1f14;background:transparent;font-size:10px;letter-spacing:1px;color:#6b5444;cursor:pointer;text-align:center;text-transform:uppercase;font-family:'Zen Kaku Gothic New',sans-serif;transition:all .15s}
+.mem-opt:hover,.mem-opt.sel{border-color:var(--gold);color:var(--gold2)}
+.slots-row{display:flex;gap:6px;flex-wrap:wrap}
+.slot{padding:8px 12px;border:1px solid #2a1f14;background:transparent;color:#8a7055;font-size:11px;cursor:pointer;font-family:'Zen Kaku Gothic New',sans-serif;transition:all .15s}
+.slot:hover{border-color:var(--gold);color:var(--gold2)}
+.slot.taken{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.slot.sel{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.fi{width:100%;background:var(--deep2);border:1px solid #2a1f14;color:#c8b898;font-size:13px;padding:10px 12px;font-family:'Zen Kaku Gothic New',sans-serif;outline:none;transition:border-color .15s;-webkit-appearance:none}
+.fi:focus{border-color:var(--gold)}
+.fi option{background:var(--deep2)}
+.price-box{background:var(--deep2);border:1px solid #2a1f14;padding:16px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.price-label{font-size:12px;color:#6b5444;line-height:1.5}
+.price-note{font-size:10px;color:#4a3820;margin-top:2px}
+.price-total{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--gold2)}
+.submit-btn{width:100%;padding:15px;background:var(--gold);color:var(--deep);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:500;transition:opacity .2s}
+.submit-btn:hover{opacity:.85}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed}
+.confirm-box{display:none;background:var(--deep2);border:1px solid var(--gold);padding:32px;text-align:center;margin-bottom:16px}
+.confirm-box.show{display:block}
+.confirm-icon{font-size:36px;margin-bottom:12px}
+.confirm-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--gold2);margin-bottom:8px}
+.confirm-text{font-size:12px;color:#8a7055;line-height:1.9}
+
+@media(max-width:480px){
+  .plans-grid{grid-template-columns:1fr}
+  .menu-grid{grid-template-columns:1fr}
+  .form-row2{grid-template-columns:1fr}
+  .hero{padding:48px 20px 40px}
+  .trust-row{flex-wrap:wrap}
+  .trust-item{min-width:50%}
+  .about-strip{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <div class="tab on" onclick="switchTab(1,this)">入会ページ</div>
+  <div class="tab" onclick="switchTab(2,this)">コンテンツカレンダー</div>
+  <div class="tab" onclick="switchTab(3,this)">鑑定予約</div>
+</div>
+
+<!-- PAGE 1: LANDING -->
+<div id="pg1" class="pg on">
+  <div class="hero">
+    <div class="hero-deco">
+      <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="400" cy="200" r="160" fill="none" stroke="#c4922a" stroke-width="0.6"/>
+        <circle cx="400" cy="200" r="100" fill="none" stroke="#c4922a" stroke-width="0.5"/>
+        <circle cx="400" cy="200" r="50" fill="none" stroke="#c4922a" stroke-width="0.4"/>
+        <line x1="0" y1="200" x2="800" y2="200" stroke="#c4922a" stroke-width="0.3"/>
+        <line x1="400" y1="0" x2="400" y2="400" stroke="#c4922a" stroke-width="0.3"/>
+        <polygon points="400,40 440,200 400,360 360,200" fill="none" stroke="#c4922a" stroke-width="0.5"/>
+        <polygon points="240,90 560,90 560,310 240,310" fill="none" stroke="#c4922a" stroke-width="0.3" transform="rotate(15,400,200)"/>
+      </svg>
+    </div>
+    <div class="hero-eyebrow">Fanclub — Private Membership</div>
+    <div class="hero-name serif"><em>砂利</em></div>
+    <div class="hero-title">占い師 · 鑑定士 · ダンサー</div>
+    <div class="hero-line"></div>
+    <div class="hero-catch serif">"見えないものを、言葉にする。<br>あなたの物語を、一緒に読み解こう。"</div>
+  </div>
+
+  <div class="trust-row">
+    <div class="trust-item"><span class="trust-num serif">300+</span><span class="trust-label">会員数</span></div>
+    <div class="trust-item"><span class="trust-num serif">4年</span><span class="trust-label">活動歴</span></div>
+    <div class="trust-item"><span class="trust-num serif">98%</span><span class="trust-label">継続率</span></div>
+    <div class="trust-item"><span class="trust-num serif">月2回</span><span class="trust-label">限定配信</span></div>
+  </div>
+
+  <div class="plans-section">
+    <div class="section-label">Membership Plans</div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-icon">◇</div>
+        <div class="plan-name">Light</div>
+        <div class="plan-price serif">¥500</div>
+        <div class="plan-per">/月</div>
+        <ul class="plan-benefits">
+          <li>限定投稿・日記</li>
+          <li>会員限定ストーリー</li>
+          <li>先行イベント情報</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollToBook()">入会する</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">人気</div>
+        <div class="plan-icon">✦</div>
+        <div class="plan-name">Standard</div>
+        <div class="plan-price serif">¥1,000</div>
+        <div class="plan-per">/月</div>
+        <ul class="plan-benefits">
+          <li>Lightの全特典</li>
+          <li>月2回限定ライブ配信</li>
+          <li>グループ鑑定配信参加</li>
+          <li>限定壁紙・コンテンツ</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollToBook()">入会する</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-icon">◈</div>
+        <div class="plan-name">Seeker</div>
+        <div class="plan-price serif">¥3,000</div>
+        <div class="plan-per">/月</div>
+        <ul class="plan-benefits">
+          <li>Standardの全特典</li>
+          <li>月1回個別鑑定（15分）</li>
+          <li>鑑定優先予約権</li>
+          <li>非公開コラム配信</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollToBook()">入会する</button>
+      </div>
+    </div>
+
+    <div class="about-strip">
+      <div class="about-avatar serif">砂</div>
+      <div class="about-text">
+        <strong>砂利について</strong>
+        占い師・鑑定士として活動しながら、ダンサーとしてもステージに立ち続けています。このファンクラブは、SNSでは伝えきれない「言葉」と「空間」を共有するための場所です。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: CALENDAR -->
+<div id="pg2" class="pg">
+  <div class="cal-wrap">
+    <div class="cal-header">
+      <div class="cal-month serif">2025年 6月</div>
+      <div class="cal-sub">Content Calendar — Fanclub</div>
+    </div>
+    <div class="cal-legend">
+      <div class="leg"><div class="leg-dot ld-live"></div>ライブ配信</div>
+      <div class="leg"><div class="leg-dot ld-kai"></div>鑑定イベント</div>
+      <div class="leg"><div class="leg-dot ld-post"></div>限定投稿</div>
+      <div class="leg"><div class="leg-dot ld-free"></div>無料公開</div>
+    </div>
+    <div class="cal-grid-head">
+      <div class="cal-dh">日</div><div class="cal-dh">月</div><div class="cal-dh">火</div>
+      <div class="cal-dh">水</div><div class="cal-dh">木</div><div class="cal-dh">金</div><div class="cal-dh">土</div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-detail" id="cal-detail">◆ 日付をタップすると詳細が表示されます</div>
+  </div>
+</div>
+
+<!-- PAGE 3: BOOKING -->
+<div id="pg3" class="pg">
+  <div class="book-wrap" id="book-section">
+    <div class="book-intro">
+      <div class="book-intro-icon">🔮</div>
+      <div class="book-intro-text">
+        <strong>個別鑑定 予約フォーム</strong>
+        鑑定はすべて予約制です。会員の方は割引価格でご利用いただけます。ご予約後、24時間以内に確認メッセージをお送りします。
+      </div>
+    </div>
+
+    <div class="form-section">
+      <label class="form-label">鑑定メニューを選ぶ</label>
+      <div class="menu-grid">
+        <div class="menu-item" onclick="selMenu(this,'タロット鑑定 30分',8000)">
+          <div class="menu-name">タロット鑑定</div>
+          <div class="menu-desc">カードが示す現在・過去・未来を読み解きます</div>
+          <div><span class="menu-price serif">¥8,000</span><span class="menu-dur">/ 30分</span></div>
+        </div>
+        <div class="menu-item" onclick="selMenu(this,'占星術鑑定 45分',12000)">
+          <div class="menu-name">占星術鑑定</div>
+          <div class="menu-desc">ホロスコープから本質と転機を分析します</div>
+          <div><span class="menu-price serif">¥12,000</span><span class="menu-dur">/ 45分</span></div>
+        </div>
+        <div class="menu-item" onclick="selMenu(this,'数秘術 + タロット 60分',15000)">
+          <div class="menu-name">数秘術 + タロット</div>
+          <div class="menu-desc">生年月日と名前から人生の流れを総合鑑定</div>
+          <div><span class="menu-price serif">¥15,000</span><span class="menu-dur">/ 60分</span></div>
+        </div>
+        <div class="menu-item" onclick="selMenu(this,'恋愛・対人関係 30分',8000)">
+          <div class="menu-name">恋愛・対人関係</div>
+          <div class="menu-desc">気になる人・パートナーとの相性を鑑定</div>
+          <div><span class="menu-price serif">¥8,000</span><span class="menu-dur">/ 30分</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <label class="form-label">会員ステータス</label>
+      <div class="member-sel">
+        <div class="mem-opt" onclick="selMem(this,0)">非会員</div>
+        <div class="mem-opt" onclick="selMem(this,0)">Light</div>
+        <div class="mem-opt" onclick="selMem(this,10)">Standard</div>
+        <div class="mem-opt" onclick="selMem(this,20)">Seeker</div>
+      </div>
+      <div style="font-size:10px;color:#4a3820;letter-spacing:.5px">会員割引：Standard 10% / Seeker 20%</div>
+    </div>
+
+    <div class="form-section">
+      <label class="form-label">希望日時（6月）</label>
+      <div class="slots-row" id="slots-row"></div>
+    </div>
+
+    <div class="form-section">
+      <label class="form-label">お名前 · ご連絡先</label>
+      <div class="form-row2">
+        <input class="fi" id="b-name" placeholder="お名前（ニックネーム可）">
+        <input class="fi" id="b-contact" placeholder="メールまたはDM ID">
+      </div>
+      <textarea class="fi" id="b-note" rows="3" placeholder="鑑定で知りたいこと・ご質問など（任意）" style="resize:none;width:100%"></textarea>
+    </div>
+
+    <div class="price-box">
+      <div>
+        <div class="price-label" id="price-label">メニューを選択してください</div>
+        <div class="price-note" id="price-note"></div>
+      </div>
+      <div class="price-total serif" id="price-total">—</div>
+    </div>
+
+    <div class="confirm-box" id="confirm-box">
+      <div class="confirm-icon">✦</div>
+      <div class="confirm-title serif">予約を受け付けました</div>
+      <div class="confirm-text">ご記入いただいた連絡先に<br>24時間以内にご連絡いたします。<br><br>砂利より、感謝を込めて。</div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" onclick="doSubmit()">予約を申し込む</button>
+  </div>
+</div>
+
+<script>
+function switchTab(n,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg'+n).classList.add('on');
+  window.scrollTo(0,0);
+  if(n===2)buildCal();
+  if(n===3)buildSlots();
+}
+function scrollToBook(){
+  switchTab(3,document.querySelectorAll('.tab')[2]);
+}
+
+// CALENDAR
+const events={
+  1:[{cls:'ce-post',label:'限定日記 #1',detail:'Seeker・Standard向け / 月初の振り返りと占いコラム'}],
+  3:[{cls:'ce-free',label:'無料投稿',detail:'Instagram同時公開 / 6月の星のメッセージ（全員公開）'}],
+  7:[{cls:'ce-live',label:'ライブ配信',detail:'Standard以上 / 21:00〜 / 今月の星座運勢＆質問コーナー'}],
+  10:[{cls:'ce-kai',label:'グループ鑑定',detail:'Seeker限定 / 20:00〜 / タロット5名限定枠（抽選）'}],
+  14:[{cls:'ce-post',label:'限定コラム',detail:'Seeker限定 / 自分を守る護符の作り方'}],
+  15:[{cls:'ce-free',label:'無料動画',detail:'YouTube公開 / ダンス練習風景＋短いメッセージ'}],
+  18:[{cls:'ce-kai',label:'個別鑑定日',detail:'全会員 / 予約制 / この日は鑑定枠を多めに確保'}],
+  21:[{cls:'ce-live',label:'ライブ配信',detail:'Standard以上 / 21:30〜 / 夏至スペシャル配信'}],
+  25:[{cls:'ce-post',label:'限定日記 #2',detail:'Seeker・Standard向け / 月末の言葉と来月の展望'}],
+  28:[{cls:'ce-kai',label:'鑑定 + Q&A',detail:'Standard以上 / 20:00〜 / グループ形式、月末まとめ鑑定'}],
+  30:[{cls:'ce-free',label:'月末振り返り',detail:'全員公開 / 6月ダイジェスト、7月予告'}],
+};
+function buildCal(){
+  const grid=document.getElementById('cal-grid');
+  if(grid.children.length)return;
+  let html='';
+  for(let i=0;i<0;i++)html+=`<div class="cal-cell other"><div class="cal-num">${31-0+i+1}</div></div>`;
+  for(let d=1;d<=30;d++){
+    const evs=events[d]||[];
+    html+=`<div class="cal-cell${d===23?' today':''}" onclick="showEvent(${d})">
+      <div class="cal-num">${d}</div>
+      ${evs.map(e=>`<div class="cal-event ${e.cls}">${e.label}</div>`).join('')}
+    </div>`;
+  }
+  // June 2025 starts on Sunday, fill remaining cells
+  const rem=7-((30)%7);
+  if(rem<7)for(let i=1;i<=rem;i++)html+=`<div class="cal-cell other"><div class="cal-num">${i}</div></div>`;
+  grid.innerHTML=html;
+}
+function showEvent(d){
+  const evs=events[d];
+  const det=document.getElementById('cal-detail');
+  if(!evs||!evs.length){det.innerHTML=`◆ ${d}日 — 予定なし`;return;}
+  det.innerHTML=evs.map(e=>`<strong>${e.label}</strong>${e.detail}`).join('<br>');
+}
+
+// BOOKING
+const availSlots=['6/3 19:00','6/5 15:00','6/10 19:00','6/12 14:00','6/18 13:00','6/18 16:00','6/18 19:00','6/21 20:00','6/25 15:00','6/28 19:00'];
+const takenSlots=['6/5 15:00','6/12 14:00'];
+let selMenuName='',basePrice=0,discount=0,selSlot='';
+
+function buildSlots(){
+  const row=document.getElementById('slots-row');
+  if(row.children.length)return;
+  row.innerHTML=availSlots.map(s=>{
+    const taken=takenSlots.includes(s);
+    return `<div class="slot${taken?' taken':''}" onclick="selectSlot(this,'${s}',${taken})">${s}</div>`;
+  }).join('');
+}
+function selectSlot(el,s,taken){
+  if(taken)return;
+  document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');selSlot=s;updatePrice();
+}
+function selMenu(el,name,price){
+  document.querySelectorAll('.menu-item').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');selMenuName=name;basePrice=price;updatePrice();
+}
+function selMem(el,pct){
+  document.querySelectorAll('.mem-opt').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');discount=pct;updatePrice();
+}
+function updatePrice(){
+  if(!basePrice){
+    document.getElementById('price-total').textContent='—';
+    document.getElementById('price-label').textContent='メニューを選択してください';
+    return;
+  }
+  const final=Math.round(basePrice*(1-discount/100));
+  document.getElementById('price-label').textContent=selMenuName+(selSlot?' / '+selSlot:'');
+  document.getElementById('price-note').textContent=discount?`会員割引 −${discount}% 適用`:'';
+  document.getElementById('price-total').textContent='¥'+final.toLocaleString();
+}
+function doSubmit(){
+  if(!selMenuName){alert('鑑定メニューを選択してください');return;}
+  if(!selSlot){alert('希望日時を選択してください');return;}
+  if(!document.getElementById('b-name').value.trim()||!document.getElementById('b-contact').value.trim()){
+    alert('お名前と連絡先を入力してください');return;
+  }
+  document.getElementById('confirm-box').classList.add('show');
+  document.getElementById('submit-btn').disabled=true;
+  document.getElementById('submit-btn').textContent='送信済み';
+}
+</script>
+</body>
+</html>
